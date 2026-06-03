@@ -1,0 +1,512 @@
+/* RESET e configurações globais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Corpo ocupa toda a tela e esconde scroll duplicado */
+html, body {
+    height: 100%;
+    background-color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+body {
+    /* Por padrão (desktop) usamos flex row */
+    display: flex;
+    flex-direction: row;
+    overflow: hidden; /* Evita scroll no body, o scroll fica só no feed */
+}
+
+/* ---------- BARRA FIXA (VERDE) ---------- */
+.barra-fixa {
+    background-color: #2c7a4d;
+    color: white;
+    /* Comportamento fixo no desktop */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;        /* Largura da barra vertical no desktop */
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 2rem;
+    z-index: 10;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* ---------- CONTEÚDO PRINCIPAL (feed) ---------- */
+.conteudo-principal {
+    margin-left: 250px;   /* Espaço para a barra lateral fixa */
+    width: calc(100% - 250px);
+    height: 100vh;
+    overflow-y: auto;     /* Scroll vertical APENAS no feed */
+    background-color: #ffffff;
+}
+
+/* Container do feed (rolável) */
+.feed {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Mensagem de feed vazio */
+.empty-message {
+    text-align: center;
+    background-color: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 2rem;
+    color: #555;
+}
+
+.empty-message p {
+    margin: 0.5rem 0;
+}
+
+/* Placeholders apenas para demonstrar rolagem (NÃO são posts) */
+.placeholder-card {
+    background-color: #f4f4f4;
+    border-radius: 12px;
+    height: 120px;
+    border: 1px solid #ececec;
+}
+
+/* SCROLLBAR personalizada (opcional, apenas para ficar visível) */
+.conteudo-principal::-webkit-scrollbar {
+    width: 8px;
+}
+
+.conteudo-principal::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.conteudo-principal::-webkit-scrollbar-thumb {
+    background: #2c7a4d;
+    border-radius: 10px;
+}
+
+.conteudo-principal::-webkit-scrollbar-thumb:hover {
+    background: #1e5a38;
+}
+
+/* ---------- VERSÃO MOBILE (largura <= 768px) ---------- */
+@media (max-width: 768px) {
+    body {
+        flex-direction: column;
+    }
+
+    /* Barra fixa no TOPO (horizontal) */
+    .barra-fixa {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 60px;           /* Altura da barra superior */
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        padding: 0;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    .logo {
+        font-size: 1.2rem;
+    }
+
+    /* Conteúdo principal ganha padding-top para não ficar sob a barra fixa */
+    .conteudo-principal {
+        margin-left: 0;
+        width: 100%;
+        height: 100vh;
+        padding-top: 60px;      /* Compensa a altura da barra fixa */
+        overflow-y: auto;
+    }
+
+    .feed {
+        padding: 1rem;
+        gap: 1rem;
+    }
+
+    .placeholder-card {
+        height: 100px;
+    }
+}
+
+/* Ajuste para telas muito pequenas (ex: 480px) */
+@media (max-width: 480px) {
+    .feed {
+        padding: 0.75rem;
+    }
+    .empty-message {
+        padding: 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+
+
+/* ---------- BOTÃO FLUTUANTE (CRIAR POST) ---------- */
+.btn-criar-post {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: #2c7a4d;
+    color: white;
+    border: none;
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: transform 0.15s, background-color 0.15s, box-shadow 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+}
+
+.btn-criar-post:hover {
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+    transform: scale(1.02);
+}
+
+.btn-criar-post:active {
+    background-color: #3e9a61;
+    transform: scale(0.98);
+}
+
+/* Versão mobile - ajuste do botão */
+@media (max-width: 768px) {
+    .btn-criar-post {
+        bottom: 1rem;
+        right: 1rem;
+        width: 52px;
+        height: 52px;
+        font-size: 1.8rem;
+    }
+}
+/* ---------- MODAL E OVERLAY ---------- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 30;
+    display: none;
+}
+
+.modal {
+    position: fixed;
+    background-color: white;
+    z-index: 31;
+    display: none;
+    flex-direction: column;
+    overflow-y: auto;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: flex-end;
+    padding: 1rem;
+}
+
+.modal-fechar {
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: #888;
+    transition: color 0.15s;
+    line-height: 1;
+}
+
+.modal-fechar:hover {
+    color: #555;
+}
+
+.modal-body {
+    padding: 0 1.5rem 1.5rem 1.5rem;
+    flex: 1;
+}
+
+.placeholder-imagem {
+    background-color: #f0f0f0;
+    border: 1px dashed #ccc;
+    border-radius: 12px;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.placeholder-imagem:hover {
+    background-color: #e8e8e8;
+}
+
+.placeholder-imagem span {
+    color: #777;
+    font-size: 0.9rem;
+}
+
+.campo-modal {
+    margin-bottom: 1.2rem;
+}
+
+.campo-modal label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.campo-modal input,
+.campo-modal textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+.campo-modal input:focus,
+.campo-modal textarea:focus {
+    outline: none;
+    border-color: #2c7a4d;
+}
+
+.btn-publicar {
+    background-color: #2c7a4d;
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.btn-publicar:hover {
+    background-color: #1e5a38;
+}
+
+/* ---------- VERSÃO MOBILE (largura <= 768px) ---------- */
+@media (max-width: 768px) {
+    .modal {
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 75vh;
+        border-radius: 20px 20px 0 0;
+    }
+    .modal-body {
+        padding-bottom: 2rem;
+    }
+}
+
+/* ---------- VERSÃO DESKTOP (largura > 768px) ---------- */
+@media (min-width: 769px) {
+    .modal {
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 500px;
+        max-height: 90vh;
+        border-radius: 20px;
+    }
+    .placeholder-imagem {
+        height: 180px;
+    }
+
+    .btn-logout {
+
+    left: 20px;
+    bottom: 20px;
+}
+
+}
+
+
+
+.post-card {
+    background-color: #ffffff;
+
+    border: 1px solid #e8e8e8;
+
+    border-radius: 12px;
+
+    padding: 1rem;
+
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+
+    overflow: hidden;
+}
+
+
+
+.post-card h3 {
+    margin-bottom: 0.5rem;
+
+    color: #2c7a4d;
+
+    font-size: 1.15rem;
+}
+
+
+
+.post-card p {
+    line-height: 1.5;
+
+    color: #444;
+
+    word-wrap: break-word;
+}
+
+
+
+.post-card small {
+    display: block;
+
+    margin-top: 0.75rem;
+
+    color: #888;
+
+    font-size: 0.8rem;
+}
+
+
+
+.imagem-post {
+    width: 100%;
+
+    max-width: 100%;
+
+    max-height: 400px;
+
+    object-fit: contain;
+
+    display: block;
+
+    border-radius: 10px;
+
+    margin-bottom: 1rem;
+}
+
+
+
+@media (max-width: 768px) {
+
+    .post-card {
+        padding: 0.85rem;
+    }
+
+    .btn-logout {
+
+    left: 12px;
+    top: 50%;
+
+    transform: translateY(-50%);
+}
+
+}
+
+
+
+.autor-post {
+
+    font-weight: bold;
+
+    color: #2c7a4d;
+
+    margin-bottom: 0.75rem;
+
+    font-size: 1.15rem;
+
+}
+
+
+
+.btn-excluir {
+
+    margin-top: 1rem;
+
+    width: 100%;
+
+    padding: 0.75rem;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background-color: #d9534f;
+
+    color: white;
+
+    font-size: 0.95rem;
+
+    cursor: pointer;
+}
+
+.btn-excluir:hover {
+
+    background-color: #c9302c;
+}
+
+
+
+/* =====================================
+   BOTÃO LOGOUT
+===================================== */
+
+.btn-logout {
+
+    position: absolute;
+
+    background: transparent;
+    border: none;
+
+    color: white;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 8px;
+
+    transition: transform 0.15s;
+}
+
+.btn-logout:hover {
+    transform: scale(1.05);
+}
+
+.btn-logout:active {
+    transform: scale(0.95);
+}

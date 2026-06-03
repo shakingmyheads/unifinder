@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Feed</title>
+    <link rel="stylesheet" href="feed.css">
+</head>
+<body>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+
+    <!-- Barra fixa: no mobile fica no topo, no desktop fica à esquerda -->
+    <div class="barra-fixa">
+
+        <!-- Botão logout -->
+    <button id="btnLogout" class="btn-logout" aria-label="Sair">
+
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2">
+
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+
+            <polyline points="16 17 21 12 16 7"/>
+
+            <line x1="21" y1="12" x2="9" y2="12"/>
+
+        </svg>
+
+    </button>
+    
+        <div class="logo">Unifinder</div>
+        <!-- Aqui podem entrar ícones/menu futuramente -->
+    </div>
+
+    <!-- Área principal que contém o feed rolável -->
+    <main class="conteudo-principal">
+        <div class="feed" id="feedPosts">
+            <!-- Mensagem de feed vazio (nenhum post) -->
+            <div class="empty-message" id="mensagemVazia">
+                <p>Nenhum post por enquanto.</p>
+            </div>
+
+            <!-- Espaços vazios apenas para demonstrar a rolagem (não são posts reais) -->
+            <div class="placeholder-card"></div>
+            <div class="placeholder-card"></div>
+            <div class="placeholder-card"></div>
+            <div class="placeholder-card"></div>
+            <div class="placeholder-card"></div>
+            <div class="placeholder-card"></div>
+        </div>
+    </main>
+
+    <script src="feed.js"></script>
+
+
+
+<!-- Botão flutuante para criar post -->
+<button class="btn-criar-post" aria-label="Criar post">+</button>
+    <!-- Overlay (fundo escuro) -->
+<div class="modal-overlay" id="modalOverlay"></div>
+
+<!-- Modal de criação de post -->
+<div class="modal" id="modalPost">
+    <div class="modal-header">
+        <button class="modal-fechar" aria-label="Fechar">&times;</button>
+    </div>
+    <div class="modal-body">
+        <!-- Placeholder para anexar imagem -->
+        <div class="placeholder-imagem" id="placeholderImagem">
+            <span>📷 Anexar imagem</span>
+        </div>
+
+        <input
+            type="file"
+            id="imagemItem"
+            accept="image/*"
+            style="display:none"
+        >
+
+        <!-- Campo nome do item -->
+        <div class="campo-modal">
+            <label for="nomeItem">Nome do item</label>
+            <input type="text" id="nomeItem" placeholder="Ex: Café especial">
+        </div>
+        <!-- Campo descrição -->
+        <div class="campo-modal">
+            <label for="descricaoItem">Descrição</label>
+            <textarea id="descricaoItem" rows="3" placeholder="Descreva seu item..."></textarea>
+        </div>
+        <!-- Botão de ação (sem lógica) -->
+        <button class="btn-publicar">Publicar</button>
+    </div>
+</div>
+</body>
+</html>
